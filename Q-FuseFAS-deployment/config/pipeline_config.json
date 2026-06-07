@@ -1,0 +1,137 @@
+{
+  "camera": {
+    "color_width": 640,
+    "color_height": 480,
+    "depth_width": 640,
+    "depth_height": 480,
+    "fps": 30,
+    "capture_timeout_ms": 5000,
+    "reconnect_retries": 2,
+    "serial_number": null,
+    "use_high_accuracy_preset": false
+  },
+  "alignment": {
+    "enable_spatial_filter": true,
+    "enable_temporal_filter": true,
+    "enable_hole_filling_filter": false
+  },
+  "model": {
+    "name": "rgb_depth_qfuse",
+    "source_checkpoint": "D:\\Projects\\Q-FuseFAS-Training\\checkpoints\\qfuse_phase3\\best.pt",
+    "onnx_path": "models/rgb_depth_qfuse.onnx",
+    "input_names": [
+      "rgb",
+      "depth"
+    ],
+    "output_names": [
+      "logits",
+      "qdepth"
+    ],
+    "opset": 17,
+    "image_size": 160,
+    "spoof_class_index": 1,
+    "qdepth_embedded_in_model": true,
+    "hidden_dim": 256,
+    "dropout": 0.5
+  },
+  "face_detection": {
+    "model_path": "models/face_detection_yunet.onnx",
+    "confidence_threshold": 0.7,
+    "min_face_size": [
+      40,
+      40
+    ],
+    "input_size": [
+      640,
+      480
+    ]
+  },
+  "preprocessing": {
+    "image_size": 160,
+    "bbox_margin": 0.2,
+    "depth_lower_percentile": 2.0,
+    "depth_upper_percentile": 98.0,
+    "imagenet_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "imagenet_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "depth_invalid_threshold": 0.0
+  },
+  "inference": {
+    "model_path": "models/rgb_depth_qfuse.onnx",
+    "num_threads": 4,
+    "providers": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "decision": {
+    "calibration_path": "config/calibration.json",
+    "spoof_threshold": 0.030767599120736122,
+    "threshold_floor": 0.45,
+    "secondary_spoof_min_probability": 0.03,
+    "secondary_spoof_max_probability": 0.3,
+    "secondary_spoof_min_qdepth": 0.59,
+    "secondary_spoof_max_face_width": 360,
+    "secondary_spoof_max_face_height": 360,
+    "secondary_spoof_max_face_area": 115000,
+    "secondary_spoof_max_rgb_sharpness": 5.0,
+    "qdepth_reject_threshold": 0.3,
+    "high_confidence_threshold": 0.95,
+    "low_confidence_threshold": 0.8
+  },
+  "actuator": {
+    "enabled": true,
+    "type": "gpio",
+    "green_led_pin": 17,
+    "red_led_pin": 27,
+    "buzzer_pin": null,
+    "relay_pin": null,
+    "unlock_duration_s": 3.0,
+    "alert_duration_s": 3.0
+  },
+  "logging": {
+    "enabled": true,
+    "log_dir": "logs",
+    "format": "jsonl",
+    "rotate_daily": true,
+    "store_frames": false,
+    "max_log_size_mb": 100
+  },
+  "hard_case_collector": {
+    "enabled": true,
+    "output_dir": "hard_cases",
+    "save_encrypted_frames": false,
+    "confidence_threshold": 0.8,
+    "near_threshold_margin": 0.05,
+    "qdepth_threshold": 0.3,
+    "flip_window": 5,
+    "flip_count": 3,
+    "max_cases_per_day": 500
+  },
+  "metadata": {
+    "source_model_type": "rgb_depth_qfuse",
+    "source_split": "val",
+    "validation_source": "test_split",
+    "validation_fraction": 0.2,
+    "calibration_method": "min_hter",
+    "casia_test_snapshot": {
+      "model": "rgb_depth_qfuse",
+      "checkpoint": "checkpoints\\qfuse_phase3\\best.pt",
+      "test_cal_accuracy": 0.9459021354,
+      "test_cal_auc": 0.9835028582,
+      "test_cal_hter": 0.0507452194,
+      "test_cal_precision": 0.9806512353,
+      "test_cal_recall": 0.9406177991,
+      "test_raw_accuracy": 0.3985259791,
+      "test_raw_auc": 0.9835028582,
+      "test_raw_hter": 0.4332845488,
+      "threshold": 0.0307675991
+    }
+  }
+}

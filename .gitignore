@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+checkpoints/
+exports/
+logs/
+data/
+
+capture/frames/
+
+my files/
+
+Q-FuseFAS-deployment/frames/
+Q-FuseFAS-deployment/logs/
+Q-FuseFAS-deployment/deployment_plan.md
+
+Q-FuseFAS-local-deploy/recordings/
+Q-FuseFAS-local-deploy/logs/
+Q-FuseFAS-local-deploy/hard_cases/
+Q-FuseFAS-local-deploy/Q-FuseFAS-local-deploy_plan.md

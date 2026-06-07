@@ -1,0 +1,83 @@
+{
+  "method": "min_hter",
+  "threshold": 0.030767599120736122,
+  "metrics": {
+    "accuracy": 0.9428421604614577,
+    "precision": 0.9822164948453608,
+    "recall": 0.9365937576800196,
+    "f1_score": 0.9588627500314505,
+    "auc": 0.9845750431271226,
+    "far": 0.06340624231998034,
+    "frr": 0.041767554479418885,
+    "hter": 0.052586898399699614,
+    "apcer": 0.06340624231998034,
+    "npcer": 0.041767554479418885,
+    "acer": 0.052586898399699614,
+    "tpr_at_fpr_1e_2": 0.8481199311870239,
+    "tpr_at_fpr_1e_3": 0.6400835586139101,
+    "tpr_at_fpr_1e_4": 0.4884492504300811,
+    "confusion_matrix": [
+      [
+        3166,
+        138
+      ],
+      [
+        516,
+        7622
+      ]
+    ],
+    "support": {
+      "live": 3304,
+      "spoof": 8138
+    }
+  },
+  "eer_estimate": 0.052586898399699614,
+  "score_summary": {
+    "min": 0.006473525892943144,
+    "max": 0.8915860652923584,
+    "mean": 0.14109836518764496,
+    "live_mean": 0.02074667438864708,
+    "spoof_mean": 0.18996073305606842
+  },
+  "split": "val",
+  "validation_source": "test_split",
+  "validation_fraction": 0.2,
+  "split_seed": 42,
+  "split_by_subject": true,
+  "checkpoint": "D:\\Projects\\Q-FuseFAS-Training\\checkpoints\\qfuse_phase3\\best.pt",
+  "model_type": "rgb_depth_qfuse",
+  "num_samples": 11442,
+  "raw_metrics": {
+    "accuracy": 0.3675056808250306,
+    "precision": 1.0,
+    "recall": 0.11071516343081839,
+    "f1_score": 0.199358336099126,
+    "auc": 0.9845750431271226,
+    "far": 0.8892848365691817,
+    "frr": 0.0,
+    "hter": 0.44464241828459083,
+    "apcer": 0.8892848365691817,
+    "npcer": 0.0,
+    "acer": 0.44464241828459083,
+    "tpr_at_fpr_1e_2": 0.8481199311870239,
+    "tpr_at_fpr_1e_3": 0.6400835586139101,
+    "tpr_at_fpr_1e_4": 0.4884492504300811,
+    "confusion_matrix": [
+      [
+        3304,
+        0
+      ],
+      [
+        7237,
+        901
+      ]
+    ],
+    "support": {
+      "live": 3304,
+      "spoof": 8138
+    },
+    "loss": 1.5130798782924737,
+    "qdepth_mean": 0.63979172706604,
+    "qdepth_lt_0_3_ratio": 0.0
+  }
+}
